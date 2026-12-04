@@ -36,7 +36,7 @@ GYM_ITEM = """        <div class="d139-next-item">
 
 APP_ITEM = """        <div class="d139-next-item">
           <div class="d139-next-dot"></div>
-          <span>Download the Define139 app to access your workouts and connect with your coach<div class="d139-app-links"><a href="https://apps.apple.com/us/app/define139-training-and-fitness/id6752301620" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.trainerize.define139virtualgymcoach&amp;pcampaignid=web_share" target="_blank" rel="noopener">Google Play</a></div></span>
+          <span>Watch your welcome email for your app setup link before downloading the Define139 app</span>
         </div>"""
 
 SESSION_CTA = """
