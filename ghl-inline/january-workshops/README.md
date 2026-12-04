@@ -9,4 +9,4 @@ Funnel `oxysknzxxcd44KlF6CJF` on `join.define139.com`. Unlike the pages in `page
 | `order-form-custom.css` | `/january-workshops` | Order form → Custom CSS |
 | `confirmed.html` | `/january-workshops-confirmed` (B6GeSTwKE2bK1HUxlyvU) | Workshop Confirmation - Full Width |
 
-Still placeholders as of Dec 4, 2026 (MST): `[TIME TBD]`, `[GYM TEXT NUMBER]`, `[WHAT TO BRING TBD]`.
+Workshops run 8:00 to 10:00 AM Eastern (gym time, 6:00 to 8:00 AM MST), 9 spots each. Still placeholders as of Dec 4, 2026 (MST): `[GYM TEXT NUMBER]`, `[WHAT TO BRING TBD]`.
