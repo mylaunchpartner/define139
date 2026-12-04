@@ -1,0 +1,12 @@
+# January Lift Workshops (Jan 2027)
+
+Funnel `oxysknzxxcd44KlF6CJF` on `join.define139.com`. Unlike the pages in `pages/`, these are pasted straight into GHL Custom Code elements (not loaded through `loader.js`), so this folder is the record of what is live. After editing a file here, paste its contents into the matching element and publish.
+
+| File | GHL page | Element |
+|---|---|---|
+| `registration-top.html` | `/january-workshops` (1bWGQgLyqtZ1DI1f275a) | Workshop Details - Full Width (above the order form) |
+| `registration-bottom.html` | `/january-workshops` (1bWGQgLyqtZ1DI1f275a) | custom code below the order form |
+| `order-form-custom.css` | `/january-workshops` | Order form → Custom CSS |
+| `confirmed.html` | `/january-workshops-confirmed` (B6GeSTwKE2bK1HUxlyvU) | Workshop Confirmation - Full Width |
+
+Still placeholders as of Dec 4, 2026 (MST): `[TIME TBD]`, `[GYM TEXT NUMBER]`, `[WHAT TO BRING TBD]`.

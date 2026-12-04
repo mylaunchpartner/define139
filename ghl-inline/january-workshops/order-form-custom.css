@@ -1,0 +1,18 @@
+/* Added to the registration page's Custom CSS (inside the existing <style> block, before </style>).
+   Order form theme in GHL: Carbon Lime preset, accent + button gold #e0bf44 (Form settings > Theme & style). */
+#order-form-SF7XYI5SgT{max-width:680px!important;margin:0 auto!important}
+#order-form-SF7XYI5SgT .order-form__surface{background:#141414!important;border:1px solid #222!important;border-radius:14px!important;font-family:'Helvetica Neue',Arial,sans-serif!important}
+#order-form-SF7XYI5SgT .order-form__headline{color:#e0bf44!important;text-transform:uppercase!important;font-weight:800!important;letter-spacing:.02em}
+#order-form-SF7XYI5SgT .order-form__subheadline{color:#bbbbbb!important}
+#order-form-SF7XYI5SgT .order-form__label{color:#dddddd!important;text-transform:uppercase!important;font-size:12px!important;letter-spacing:.06em!important;font-weight:700!important}
+#order-form-SF7XYI5SgT .order-form__input{background:#1a1a1a!important;border:1.5px solid #333333!important;border-radius:10px!important;color:#ffffff!important}
+#order-form-SF7XYI5SgT .order-form__input:focus{border-color:#e0bf44!important;outline:none!important}
+#order-form-SF7XYI5SgT .order-form__offer-head,#order-form-SF7XYI5SgT .order-form__pay-head{color:#e0bf44!important;text-transform:uppercase!important;font-weight:800!important}
+#order-form-SF7XYI5SgT .order-form__prod-name{color:#ffffff!important}
+#order-form-SF7XYI5SgT .order-form__prod-price,#order-form-SF7XYI5SgT .order-form__summary-row--total{color:#e0bf44!important}
+#order-form-SF7XYI5SgT .order-form__cta{background:#e0bf44!important;color:#0a0a0a!important;border-radius:10px!important;text-transform:uppercase!important;font-weight:900!important;letter-spacing:.04em!important}
+#order-form-SF7XYI5SgT .order-form__cta *{color:#0a0a0a!important}
+#order-form-SF7XYI5SgT .order-form__cta:hover{filter:brightness(1.08)}
+#order-form-SF7XYI5SgT .order-form__footer{color:#888888!important}
+#order-form-SF7XYI5SgT .card-input-label{color:#dddddd!important;text-transform:uppercase!important;font-size:12px!important;letter-spacing:.06em!important;font-weight:700!important}
+#order-form-SF7XYI5SgT .card-input{border-radius:10px!important;border:1.5px solid #333333!important}
