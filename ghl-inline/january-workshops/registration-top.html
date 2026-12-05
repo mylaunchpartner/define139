@@ -75,8 +75,17 @@
   .d139-wk .wk-price { display: flex; align-items: baseline; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px; }
   .d139-wk .wk-price strong { font-size: 1.8rem; font-weight: 900; color: var(--white); }
   .d139-wk .wk-price span { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.4; }
-  .d139-wk .wk-spots { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
-  .d139-wk .wk-spots::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  .d139-wk .wk-spots { margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--gold); color: var(--black); border-radius: 10px; padding: 12px 14px; font-size: 1rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 8px 26px rgba(224,191,68,0.25); }
+  .d139-wk .wk-spots b { font-size: 1.6rem; line-height: 1; letter-spacing: 0; }
+  .d139-wk .wk-spots svg { width: 20px; height: 20px; flex: none; }
+  .d139-wk .wk-gold-b { color: var(--gold); font-weight: 900; }
+  .d139-wk .wk-limit { display: inline-flex; align-items: center; gap: 16px; margin: 0 auto 26px; padding: 12px 26px 12px 14px; border: 2px solid var(--gold); border-radius: 16px; background: rgba(10,10,10,0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 0 0 0 rgba(224,191,68,0.55); animation: wkRing 2.4s ease-out infinite; }
+  .d139-wk .wk-limit-n { width: 64px; height: 64px; border-radius: 12px; background: var(--gold); color: var(--black); display: flex; align-items: center; justify-content: center; font-size: 2.8rem; font-weight: 900; line-height: 1; }
+  .d139-wk .wk-limit-t { text-align: left; line-height: 1.15; }
+  .d139-wk .wk-limit-t b { display: block; font-size: 1.35rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; color: var(--white); }
+  .d139-wk .wk-limit-t span { display: block; margin-top: 4px; font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold); }
+  .d139-wk .wk-formbadge { display: inline-flex; align-items: center; gap: 12px; background: var(--gold); color: var(--black); border-radius: 100px; padding: 10px 22px 10px 10px; margin-bottom: 18px; font-size: 1rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 10px 34px rgba(224,191,68,0.3); }
+  .d139-wk .wk-formbadge b { width: 38px; height: 38px; border-radius: 50%; background: var(--black); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; letter-spacing: 0; }
   .d139-wk .wk-barbell { display: block; width: 64px; height: 20px; margin-bottom: 12px; color: var(--gold); }
 
   /* Photo strip */
@@ -116,6 +125,7 @@
   /* Motion */
   @keyframes wkZoom { to { transform: scale(1); } }
   @keyframes wkPulse { 0% { box-shadow: 0 0 0 0 rgba(224,191,68,0.7); } 70% { box-shadow: 0 0 0 10px rgba(224,191,68,0); } 100% { box-shadow: 0 0 0 0 rgba(224,191,68,0); } }
+  @keyframes wkRing { 0% { box-shadow: 0 0 0 0 rgba(224,191,68,0.55); } 70% { box-shadow: 0 0 0 14px rgba(224,191,68,0); } 100% { box-shadow: 0 0 0 0 rgba(224,191,68,0); } }
   @keyframes wkBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
   .d139-wk.wk-js .wk-rv { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
   .d139-wk.wk-js .wk-rv.in { opacity: 1; transform: none; }
@@ -143,6 +153,11 @@
     .d139-wk .wk-hero { padding: 64px 20px 60px; min-height: 0; }
     .d139-wk .wk-kicker { font-size: 0.7rem; letter-spacing: 0.14em; padding: 7px 14px; }
     .d139-wk .wk-cta { padding: 16px 26px; font-size: 0.95rem; }
+    .d139-wk .wk-limit { gap: 12px; padding: 10px 18px 10px 10px; }
+    .d139-wk .wk-limit-n { width: 54px; height: 54px; font-size: 2.3rem; }
+    .d139-wk .wk-limit-t b { font-size: 1.1rem; }
+    .d139-wk .wk-limit-t span { font-size: 0.72rem; letter-spacing: 0.12em; }
+    .d139-wk .wk-formbadge { font-size: 0.85rem; letter-spacing: 0.06em; }
     .d139-wk .wk-sec { padding-top: 56px; }
     .d139-wk .wk-road { grid-template-columns: 1fr; gap: 18px; max-width: 320px; }
     .d139-wk .wk-road::before { left: 27px; right: auto; top: 10px; bottom: 10px; width: 4px; height: auto; background: linear-gradient(180deg, rgba(224,191,68,0.25), var(--gold)); }
@@ -171,12 +186,12 @@
     <h1>January Lift <span class="wk-line2">Workshops</span></h1>
     <div class="wk-lifts"><span>Squat</span><i>/</i><span>Deadlift</span><i>/</i><span>Bench Press</span></div>
     <p class="wk-sub">Learn to squat, deadlift and bench press with confidence. Three Saturday workshops, coached by the Define139 team. Join one, two or all three.</p>
+    <div class="wk-limit"><div class="wk-limit-n">9</div><div class="wk-limit-t"><b>Spots per workshop</b><span>That's it. Only 9 people each Saturday.</span></div></div>
     <a class="wk-cta" href="#d139-register" data-wk-scroll>Save my spot
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     <div class="wk-chips">
       <span class="wk-chip hot">$10 per workshop</span>
       <span class="wk-chip">Free for members</span>
-      <span class="wk-chip">9 spots each</span>
       <span class="wk-chip">Non-refundable</span>
     </div>
   </section>
@@ -196,7 +211,7 @@
   <section class="wk-sec">
     <p class="wk-eyebrow wk-rv">Pick your Saturdays</p>
     <h2 class="wk-h2 wk-rv">The workshops</h2>
-    <p class="wk-lede wk-rv">Each workshop runs 8:00 to 10:00 AM and is capped at 9 people.</p>
+    <p class="wk-lede wk-rv">Each workshop runs 8:00 to 10:00 AM and is capped at <span class="wk-gold-b">9 people</span>.</p>
     <div class="wk-cards">
       <div class="wk-card wk-rv">
         <div class="wk-num" aria-hidden="true">01</div>
@@ -205,7 +220,7 @@
         <h3>Squat</h3>
         <div class="wk-when"><span class="d">Saturday, January 2</span><span class="t">8:00 – 10:00 AM</span></div>
         <div class="wk-price"><strong>$10</strong><span>for non-members<br>Free for members</span></div>
-        <div class="wk-spots">9 spots</div>
+        <div class="wk-spots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Only <b>9</b> spots</div>
       </div>
       <div class="wk-card wk-rv">
         <div class="wk-num" aria-hidden="true">02</div>
@@ -214,7 +229,7 @@
         <h3>Deadlift</h3>
         <div class="wk-when"><span class="d">Saturday, January 9</span><span class="t">8:00 – 10:00 AM</span></div>
         <div class="wk-price"><strong>$10</strong><span>for non-members<br>Free for members</span></div>
-        <div class="wk-spots">9 spots</div>
+        <div class="wk-spots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Only <b>9</b> spots</div>
       </div>
       <div class="wk-card wk-rv">
         <div class="wk-num" aria-hidden="true">03</div>
@@ -223,7 +238,7 @@
         <h3>Bench Press</h3>
         <div class="wk-when"><span class="d">Saturday, January 16</span><span class="t">8:00 – 10:00 AM</span></div>
         <div class="wk-price"><strong>$10</strong><span>for non-members<br>Free for members</span></div>
-        <div class="wk-spots">9 spots</div>
+        <div class="wk-spots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Only <b>9</b> spots</div>
       </div>
     </div>
     <div class="wk-photos">
@@ -258,7 +273,7 @@
   </section>
 
   <div class="wk-formlead" id="d139-register">
-    <p class="wk-eyebrow wk-rv">9 spots per workshop</p>
+    <div class="wk-formbadge wk-rv"><b>9</b>Only 9 spots per workshop</div>
     <h2 class="wk-h2 wk-rv">Save your <span class="gold">spot</span></h2>
     <div class="wk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
   </div>
