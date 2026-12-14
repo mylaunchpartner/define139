@@ -78,14 +78,18 @@
 .d139-xw .wk p{font-size:15px}
 
 /* ---------- FORM SECTION ---------- */
+/* Form card is 760px wide so the GHL form iframe stays over ~650px: below that GHL stacks its two-column fields. */
 .d139-xw .get{background:var(--bg-2);padding:80px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.d139-xw .get-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.d139-xw .get-grid{display:grid;grid-template-columns:1fr;gap:36px;justify-items:center}
+.d139-xw .get-copy{text-align:center}
+.d139-xw .get-copy p{margin-left:auto;margin-right:auto}
+.d139-xw .get-list{display:inline-block;text-align:left}
 .d139-xw .get h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
 .d139-xw .get-copy p{max-width:42ch}
 .d139-xw .get-list{list-style:none;margin:22px 0 0;padding:0}
 .d139-xw .get-list li{position:relative;padding-left:28px;margin:10px 0}
 .d139-xw .get-list li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border:2px solid var(--gold);border-bottom:0;border-radius:6px 6px 0 0}
-.d139-xw .form-card{background:#FFFFFF;border:1px solid var(--border);border-top:3px solid var(--red);
+.d139-xw .form-card{width:100%;max-width:760px;background:#FFFFFF;border:1px solid var(--border);border-top:3px solid var(--red);
   border-radius:2px;padding:28px 26px 20px;box-shadow:0 30px 50px -30px rgba(20,30,35,.25)}
 .d139-xw .form-card h3{font-size:22px;color:var(--ink);margin-bottom:6px}
 .d139-xw .form-card .sub{color:var(--muted);font-size:15px;margin-bottom:16px}
