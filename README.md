@@ -61,6 +61,8 @@ The rest of the Webflow site. Every published Webflow page is now in this repo; 
 | | 2 | `/check-your-inbox-cortisol-connection` | `check-your-inbox-cortisol-connection` | QnUetqbz3NDR8f8AHmIV |
 | Free Guide: 7-Day Faith-Based Reset Tracker (`ESBJWqNnvVwf3ug83rhg`) | 1 | `/7-day-tracker` | `7-day-tracker` | R9wU2DJwrL1nZivuKUyv |
 | | 2 | `/check-your-inbox-7-day-tracker` | `check-your-inbox-7-day-tracker` | SD9HFub3lU6RwBe6mELr |
+| Free Christmas Workouts (`0H8uyjhExVzYI6LoNFSO`), on join.define139.com, form `Christmas Workouts – Request` | 1 | `/christmas-workouts` | `christmas-workouts` | SYUjdfFE9RKGpAqQmDIF |
+| | 2 | `/check-your-inbox-christmas-workouts` | `check-your-inbox-christmas-workouts` | z7YH2c9Rdc70Shi9wxX7 |
 | Free Guide: Metabolism Reset Guide (`xsk6gpFQgDkTpjVgEcN7`) | 1 | `/metabolism-reset-guide-download` | `metabolism-reset-guide-download` | DLfzVhvam8f6DsZYVOJk |
 | | 2 | `/check-your-inbox-metabolism-reset-guide` | `check-your-inbox-metabolism-reset-guide` | sAXfzZCepJb4rxTeLMpB |
 
@@ -286,6 +288,8 @@ These replace the Webflow titles and descriptions listed above (several Nov 10 p
 | `/check-your-inbox-cortisol-connection` | Check Your Inbox: The Cortisol Connection | Define139 | Your free Cortisol Connection guide is on its way. Check your email for the download link from Define139 Training & Fitness. |
 | `/7-day-tracker` | Free 7-Day Faith-Based Reset Tracker | Define139 | Feeling overwhelmed by your health journey? Download Define139's free 7-Day Faith-Based Reset Tracker and let faith and small steps lead the way. |
 | `/check-your-inbox-7-day-tracker` | Check Your Inbox: 7-Day Reset Tracker | Define139 | Your free 7-Day Faith-Based Reset Tracker is on its way. Check your email for the download link from Define139 Training & Fitness. |
+| `/christmas-workouts` | Free Christmas Workouts | Define139 | Get 4 free Christmas workouts from Define139: two kickboxing and two EMOM videos you can do at home or at the gym. |
+| `/check-your-inbox-christmas-workouts` | Check Your Inbox: Christmas Workouts | Define139 | Your 4 free Christmas workouts are on the way. Check your email from Define139 Training & Fitness. |
 | `/metabolism-reset-guide-download` | Free Metabolism Reset Guide | Define139 | Download Define139's free Metabolism Reset Guide and learn 10 steps to looking and feeling your best at any age. |
 | `/check-your-inbox-metabolism-reset-guide` | Check Your Inbox: Metabolism Reset Guide | Define139 | Your free Metabolism Reset Guide is on its way. Check your email for the download link from Define139 Training & Fitness. |
 
