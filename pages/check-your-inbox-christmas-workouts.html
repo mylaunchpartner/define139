@@ -1,0 +1,145 @@
+<!-- Live URL: /check-your-inbox-christmas-workouts (funnel "Free Christmas Workouts", step 2) -->
+<!--
+  Define139 — Free Christmas workouts confirmation page (matches /christmas-workouts)
+  Loaded by the one-line snippet in a GHL Code element. The page breaks out to 100% browser width on its own.
+-->
+<style>
+.d139-xwc{
+  --bg:#FFFFFF; --bg-2:#F4F6F7; --card:#FFFFFF; --border:#E3E7EA;
+  --gold:#E0BF44; --gold-hi:#F0D060; --gold-text:#8A6F12; --steel:#5F869C; --steel-dk:#4A6E82;
+  --ink:#0A0A0A; --text:#3D4448; --muted:#6B7378;
+  width:100vw; max-width:100vw; position:relative;
+  margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+  font-family:Arial,'Helvetica Neue',Helvetica,sans-serif; color:var(--text); background:var(--bg-2);
+  line-height:1.65; font-size:17px; overflow-x:hidden; box-sizing:border-box; min-height:100vh;
+  display:flex; flex-direction:column;
+}
+.d139-xwc *,.d139-xwc *::before,.d139-xwc *::after{box-sizing:border-box}
+.d139-xwc h1,.d139-xwc h2{font-weight:900;text-transform:uppercase;letter-spacing:-0.02em;line-height:1.02;margin:0;color:var(--ink)}
+.d139-xwc p{margin:0}
+.d139-xwc .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.d139-xwc .kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#B3261E;margin-bottom:14px}
+
+/* Top bar + logo, same as the landing page */
+.d139-xwc .topbar{background:#1F1A0C;color:var(--gold);text-align:center;font-size:13px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;padding:12px 16px}
+.d139-xwc .topbar a{color:var(--gold);text-decoration:none}
+.d139-xwc .top{background:radial-gradient(60% 90% at 50% 100%,rgba(224,191,68,.14),transparent 70%),var(--bg);
+  padding:14px 0 0;text-align:center}
+.d139-xwc .logo-box{position:relative;width:200px;max-width:56%;margin:0 auto}
+.d139-xwc .logo-box .logo{display:block;width:100%;height:auto}
+.d139-xwc .logo-box .hat{position:absolute;left:7.6%;top:4.5%;width:15%;height:auto;transform:rotate(-18deg);transform-origin:50% 90%}
+
+/* Hero message */
+.d139-xwc .hero{padding:36px 0 56px;text-align:center}
+.d139-xwc h1{font-size:clamp(40px,6vw,64px);margin-bottom:16px}
+.d139-xwc .lead{font-size:19px;max-width:42ch;margin:0 auto}
+.d139-xwc .sill{height:4px;background:var(--gold)}
+
+/* Body */
+.d139-xwc .main{padding:56px 0 80px;flex:1}
+.d139-xwc .card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:2px;
+  padding:28px;margin:0 auto;max-width:560px;box-shadow:0 30px 50px -30px rgba(20,30,35,.25)}
+.d139-xwc .card h2{font-size:20px;margin-bottom:14px}
+.d139-xwc .card ul{margin:0;padding:0 0 0 20px}
+.d139-xwc .card li{margin:6px 0}
+.d139-xwc .card li::marker{color:var(--gold)}
+.d139-xwc .card a{color:inherit;text-decoration:none}
+.d139-xwc .card strong{color:var(--ink)}
+
+.d139-xwc .next{margin:52px auto 0;max-width:560px;border-top:1px solid var(--border);padding-top:40px}
+.d139-xwc .next h2{font-size:26px;margin-bottom:12px}
+.d139-xwc .next p{margin-bottom:26px}
+.d139-xwc .btns{display:flex;flex-wrap:wrap;gap:12px}
+.d139-xwc .btn{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;padding:17px 28px;border-radius:2px;transition:background .15s,color .15s}
+.d139-xwc .btn.primary{background:var(--gold);color:var(--ink)}
+.d139-xwc .btn.primary:hover{background:var(--gold-hi)}
+.d139-xwc .btn.ghost{border:1px solid var(--steel);color:var(--steel-dk);background:#fff}
+.d139-xwc .btn.ghost:hover{background:#EEF3F6}
+.d139-xwc a:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+
+.d139-xwc footer{background:#0A0A0A;color:#888;font-size:13px;letter-spacing:.06em;padding:30px 0;text-align:center;line-height:2}
+.d139-xwc footer strong{color:var(--gold)}
+.d139-xwc footer a{color:#888;text-decoration:none;margin:0 10px}
+.d139-xwc footer a:hover{color:#fff}
+
+@media (max-width:520px){
+  .d139-xwc{font-size:16px}
+  .d139-xwc .topbar{font-size:11px;letter-spacing:.1em}
+  .d139-xwc .hero{padding:28px 0 44px}
+  .d139-xwc .main{padding:40px 0 64px}
+  .d139-xwc .card{padding:22px 18px}
+  .d139-xwc .btn{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .d139-xwc .btn{transition:none}
+}
+</style>
+<div class="d139-xwc">
+<div class="topbar">
+<a href="mailto:define139@gmail.com">define139@gmail.com</a>
+<span aria-hidden="true">  /  </span>
+<a href="tel:+13043207869">(304) 320 – 7869</a>
+</div>
+<header class="top">
+<div class="logo-box">
+<img alt="Define139 Training &amp; Fitness" class="logo" src="{{ASSETS}}logo.png"/>
+<svg aria-hidden="true" class="hat" viewBox="0 0 100 92" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 70 C20 38 42 10 70 8 C84 7 92 18 94 32 C90 26 84 24 78 26 C70 30 64 46 62 70 Z" fill="#B3261E"/>
+<path d="M62 70 C64 48 70 32 78 26 C84 24 90 26 94 32 C88 30 82 32 77 38 C71 46 68 58 68 70 Z" fill="#8E1B15"/>
+<rect x="6" y="64" width="70" height="18" rx="9" fill="#FFFFFF" stroke="#E3E7EA" stroke-width="1.5"/>
+<circle cx="92" cy="36" r="9" fill="#FFFFFF" stroke="#E3E7EA" stroke-width="1.5"/>
+</svg>
+</div>
+<div class="wrap hero">
+<p class="kicker">Free Christmas workouts</p>
+<h1>They’re on the way!</h1>
+<p class="lead">Check your inbox for an email from Define139 with all 4 Christmas workouts. Pick one and press play today.</p>
+</div>
+<div class="sill"></div>
+</header>
+<main class="main">
+<div class="wrap">
+<div class="card">
+<h2>Nothing yet?</h2>
+<ul>
+<li>Look for an email from <strong>Define139</strong> with your 4 workouts.</li>
+<li>Check your Promotions, Updates, or Spam folder.</li>
+<li>Still nothing? Text us at <a href="sms:+18884958557"><strong>(888) 495-8557</strong></a>.</li>
+</ul>
+</div>
+<div class="next">
+<h2>Start the new year stronger</h2>
+<p>Our January Lift Workshops start Saturday, January 2. Learn to squat, deadlift and bench press with confidence, with only 9 spots per workshop.</p>
+<div class="btns">
+<a class="btn primary" href="https://join.define139.com/january-workshops">See the January workshops</a>
+</div>
+</div>
+</div>
+</main>
+<footer>
+<div class="wrap">
+      © 2026 <strong>Define139 Training &amp; Fitness</strong>  |  All Rights Reserved<br/>
+      495 Blue Prince Road, Suite 110  |  Bluefield, WV 24701<br/>
+<a href="https://www.define139.com/privacy-policy">Privacy Policy</a><a href="https://www.define139.com/terms-of-service">Terms of Service</a>
+<a href="https://mylaunchpartner.ai" target="_blank" rel="noopener">Website by My Launch Partner</a>
+</div>
+</footer>
+</div>
+<script>
+/* Full-width breakout that excludes the scrollbar (100vw alone overshoots by the
+   scrollbar width and causes a sideways scrollbar on desktop). */
+(function(){
+  function fit(){
+    var el=document.querySelector('.d139-xwc'); if(!el||!el.parentElement)return;
+    var vw=document.documentElement.clientWidth;
+    var left=el.parentElement.getBoundingClientRect().left+window.scrollX;
+    el.style.width=vw+'px'; el.style.maxWidth=vw+'px';
+    el.style.marginLeft=(-left)+'px'; el.style.marginRight='0';
+  }
+  fit();
+  window.addEventListener('load',fit);
+  window.addEventListener('resize',fit);
+})();
+</script>
