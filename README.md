@@ -316,3 +316,4 @@ The embed code as it was in Webflow (pulled from the live pages on Nov 3, 2026, 
 
 - This repo is public (needed for free GitHub Pages). Never commit passwords, API keys or private notes.
 - The GHL editor canvas doesn't run scripts. Use **Preview** to see pages.
+- Dec 15, 2026 (MST, UTC-07:00): The pricing section on `/metabolic-mapping`, `/7-day-tracker`, `/the-cortisol-connection`, `/define139-the-slowing-of-the-metabolism` and `/define139-summer-sculpt` was rebuilt with the new weekly prices (3-month initial term, then week to week), replacing the old 6/12-month tabs and Glofox checkout links. Studio buttons go to the gym tour calendar, online coaching to the info call calendar, and the $9 plans to `/online-membership-selection`. The commitment FAQ on those pages was updated to match.
