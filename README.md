@@ -41,7 +41,7 @@ The rest of the Webflow site. Every published Webflow page is now in this repo; 
 |---|---|---|---|
 | `/gym-membership-selection` | `gym-membership-selection` | code (as-is) | ucbSylHgtXiXDkGGL2tg |
 | `/online-membership-selection` | `online-membership-selection` | code (as-is) | 8m36OUmubmmMtI6PZouW |
-| `/great-eight-scholarship` | `great-eight-scholarship` | code (as-is) | M7ZpIuqIgiT9kEzh2Wg4 |
+| `/great-eight-scholarship` | `great-eight-scholarship` | **taken down Dec 15, 2026** — file now redirects to `/`; delete the GHL page | M7ZpIuqIgiT9kEzh2Wg4 |
 | `/metabolic-mapping` | `metabolic-mapping` | designer (rebuilt) | aMtfMzuDPpcKLdGbTTjw |
 | `/24-7-womens-strength-studio` | `24-7-womens-strength-studio` | designer (rebuilt) | n4wpmG0ksA5MLa4Ksukr |
 | `/define139-summer-sculpt` | `define139-summer-sculpt` | designer (rebuilt) | za20nxaktz65qSc4jAnA |
@@ -312,7 +312,7 @@ The embed code as it was in Webflow (pulled from the live pages on Nov 3, 2026, 
 
 ## Notes
 
-- Nov 17, 2026: Greta dropped the "Metabolic Mapping" name. The service is now **Online Nutrition & Fitness Coaching** with **Group Coaching** and **Personal Coaching** options. Page copy uses the new names; URL paths (`/metabolic-mapping-online-programs`, `/metabolic-mapping`), the GHL calendar slug `metabolic-mapping-info-call`, and contract URLs `contract-mm-*` are unchanged so existing links keep working. Testimonials that named the program use a bracketed edit: "[online coaching]". `great-eight-scholarship` is a past giveaway whose prize was named Metabolic Mapping and was left as-is.
+- Nov 17, 2026: Greta dropped the "Metabolic Mapping" name. The service is now **Online Nutrition & Fitness Coaching** with **Group Coaching** and **Personal Coaching** options. Page copy uses the new names; URL paths (`/metabolic-mapping-online-programs`, `/metabolic-mapping`), the GHL calendar slug `metabolic-mapping-info-call`, and contract URLs `contract-mm-*` are unchanged so existing links keep working. Testimonials that named the program use a bracketed edit: "[online coaching]". `great-eight-scholarship` was a past giveaway; it was taken down Dec 15, 2026 (MST, UTC-07:00) and now redirects to the homepage.
 
 - This repo is public (needed for free GitHub Pages). Never commit passwords, API keys or private notes.
 - The GHL editor canvas doesn't run scripts. Use **Preview** to see pages.
