@@ -46,10 +46,10 @@ The rest of the Webflow site. Every published Webflow page is now in this repo; 
 | `/24-7-womens-strength-studio` | `24-7-womens-strength-studio` | designer (rebuilt) | n4wpmG0ksA5MLa4Ksukr |
 | `/define139-summer-sculpt` | `define139-summer-sculpt` | designer (rebuilt) | za20nxaktz65qSc4jAnA |
 | `/define139-free-fb-group-fat-loss-faith-for-busy-christian-women` | `define139-free-fb-group-fat-loss-faith-for-busy-christian-women` | designer (rebuilt) | GYxYUJYAaloA2KnCd6iH |
-| `/macro-calculator-define139` | `macro-calculator-define139` | designer (rebuilt) | kXxtzEcVuaAfPDWRZWg2 |
+| `/macro-calculator-define139` | `macro-calculator-define139` | code (redone Dec 15, 2026 in the new style) | kXxtzEcVuaAfPDWRZWg2 |
 | `/class-pass` | `class-pass` | designer (rebuilt) | L0gMCk44NwXVNRIgk1Bf |
 | `/class-pass-purchased` | `class-pass-purchased` | designer (rebuilt) | 2wOnfwAugdTIBmzoJxww |
-| `/page-not-found` | `404` | designer (rebuilt) | YPyvuQPvVDLvCXjzo7Ml (set as the site's 404 page in GHL) |
+| `/page-not-found` | `404` | code (redone Dec 15, 2026 in the new style) | YPyvuQPvVDLvCXjzo7Ml (set as the site's 404 page in GHL) |
 
 **Free-guide funnels** (Sites → Funnels). Every page that hands out a PDF is a two-step funnel: step 1 is the opt-in page, step 2 tells them to check their email. Each guide's GHL form redirects to its own step 2. Step paths keep the old Webflow URLs, so links already out there still work once the funnels are on the domain.
 
@@ -318,3 +318,4 @@ The embed code as it was in Webflow (pulled from the live pages on Nov 3, 2026, 
 - The GHL editor canvas doesn't run scripts. Use **Preview** to see pages.
 - Dec 15, 2026 (MST, UTC-07:00): The pricing section on `/metabolic-mapping`, `/7-day-tracker`, `/the-cortisol-connection`, `/define139-the-slowing-of-the-metabolism` and `/define139-summer-sculpt` was rebuilt with the new weekly prices (3-month initial term, then week to week), replacing the old 6/12-month tabs and Glofox checkout links. Studio buttons go to the gym tour calendar, online coaching to the info call calendar, and the $9 plans to `/online-membership-selection`. The commitment FAQ on those pages was updated to match.
 - Dec 15, 2026 (MST, UTC-07:00): The "Download our app" section on the nine rebuilt Webflow pages now points to the **Define139 Training and Fitness** app (App Store `id6752301620`, Google Play `com.trainerize.define139virtualgymcoach`) instead of Glofox. The Glofox phone mockup was replaced with `assets/wf/define139-app-mockup.png`, made from the app's own App Store screenshots.
+- Dec 15, 2026 (MST, UTC-07:00): `/macro-calculator-define139` and the 404 page were redone in the same style as the coaching and home pages (no more `webflow/site.css`). The macro calculator now runs on the page itself instead of the Inch Calculator widget: Mifflin-St Jeor for women, activity multiplier, goal adjustment (lose fat about -15%, build about +8%, 1,200-calorie floor), protein 0.8 g/lb (1.0 g/lb when building, capped at 190 g), fat 30% of calories, carbs the rest. The old footer "Send a message" form was dropped from the calculator page; it links to the info-call calendar and email instead.

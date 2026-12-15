@@ -1,18 +1,141 @@
-<!-- Live URL: /404 -->
+<!-- Live URL: /page-not-found (set as the site's 404 page in GHL) -->
 <!--
-  Rebuilt from the Webflow designer page (published HTML pulled Nov 10, 2026,
-  MST, UTC-07:00). Styles come from webflow/site.css (scoped under .d139-wf);
-  menus, FAQs, tabs, sliders and video popups from webflow/wf-lite.js.
-  Forms are GHL embeds placed in the .d139-form-slot elements.
+  Rebuilt Dec 15, 2026 (MST, UTC-07:00) in the same style as the coaching and
+  home pages (replaces the Webflow-style rebuild).
 -->
-<link rel="stylesheet" href="{{BASE}}webflow/site.css">
 <style>
-  /* Full-width breakout: escapes any GHL section / row / column container */
-  .d139-wf { position: relative; width: 100vw; max-width: 100vw; left: 50%; right: 50%;
-    margin-left: -50vw !important; margin-right: -50vw !important; overflow-x: hidden; }
-  .d139-form-slot iframe { width: 100%; border: 0; }
+  .d139-404 *, .d139-404 *::before, .d139-404 *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  .d139-404 {
+    --gold: #e0bf44; --blue: #5f869c; --black: #0a0a0a; --card-bg: #161616; --line: #242424;
+    --white: #ffffff; --gray: #8c8c8c;
+    width: 100%; min-height: 100vh; display: flex; flex-direction: column;
+    font-family: 'Arial', 'Helvetica Neue', sans-serif; background: var(--black); color: var(--white);
+    position: relative; overflow-x: hidden;
+  }
+  .d139-404 a { color: inherit; }
+
+  .nf-banner {
+    background: var(--gold); color: var(--black); padding: 12px 20px; text-align: center;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .nf-banner a { color: var(--black); text-decoration: none; }
+  .nf-banner .sep { margin: 0 12px; opacity: 0.45; }
+
+  .nf-nav { border-bottom: 1px solid #1e1e1e; background: rgba(10,10,10,0.97); }
+  .nf-nav-inner {
+    max-width: 1400px; margin: 0 auto; padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .nf-nav img { height: 56px; width: auto; display: block; }
+  .nf-nav-links { list-style: none; display: flex; gap: 32px; }
+  .nf-nav-links a {
+    text-decoration: none; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.07em;
+    text-transform: uppercase; opacity: 0.72; transition: opacity .2s;
+  }
+  .nf-nav-links a:hover { opacity: 1; }
+
+  .nf-pill {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--black) !important;
+    font-size: 0.86rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 14px 28px; border-radius: 50px; text-decoration: none; white-space: nowrap; transition: background-color .2s;
+  }
+  .nf-pill:hover { background: #f0d060; }
+  .nf-pill-outline {
+    display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid #3a3a3a; color: var(--white) !important;
+    font-size: 0.86rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 13px 26px; border-radius: 50px; text-decoration: none; white-space: nowrap; transition: border-color .2s, color .2s;
+  }
+  .nf-pill-outline:hover { border-color: var(--gold); color: var(--gold) !important; }
+
+  .nf-main {
+    flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+    padding: 96px 24px; text-align: center; overflow: hidden;
+    background:
+      radial-gradient(900px 420px at 50% 0%, rgba(224,191,68,0.10), transparent 65%),
+      radial-gradient(800px 420px at 50% 110%, rgba(95,134,156,0.14), transparent 60%),
+      #070707;
+  }
+  .nf-big {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%);
+    font-size: clamp(12rem, 34vw, 30rem); font-weight: 900; letter-spacing: -0.06em; line-height: 1;
+    color: transparent; -webkit-text-stroke: 2px #1f1f1f; user-select: none; pointer-events: none;
+  }
+  .nf-content { position: relative; max-width: 640px; }
+  .nf-content .nf-eyebrow { max-width: none; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .nf-content h1 {
+    font-size: clamp(2.8rem, 7vw, 5.2rem); font-weight: 900; line-height: 0.98;
+    text-transform: uppercase; letter-spacing: -0.03em; margin-bottom: 22px;
+  }
+  .nf-content h1 span { display: block; color: var(--gold); }
+  .nf-content p { color: var(--gray); font-size: 1.08rem; line-height: 1.75; margin: 0 auto 34px; max-width: 520px; }
+  .nf-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+
+  .nf-links {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 760px; margin: 52px auto 0;
+  }
+  .nf-link {
+    display: block; text-align: left; text-decoration: none; background: var(--card-bg); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 22px; transition: border-color .2s, transform .2s;
+  }
+  .nf-link:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .nf-link small { display: block; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .nf-link b { font-size: 1rem; letter-spacing: 0.02em; }
+
+  .nf-footer {
+    border-top: 1px solid #1a1a1a; padding: 28px 20px; text-align: center;
+    font-size: 0.86rem; color: #555; letter-spacing: 0.08em;
+  }
+  .nf-footer strong { color: var(--gold); }
+
+  @media (max-width: 768px) {
+    .nf-nav-links { display: none; }
+    .nf-nav-inner { padding: 14px 20px; }
+    .nf-nav img { height: 44px; }
+    .nf-nav .nf-pill { padding: 11px 18px; font-size: 0.78rem; }
+    .nf-banner { font-size: 0.74rem; letter-spacing: 0.06em; }
+    .nf-banner .hide-sm { display: none; }
+    .nf-main { padding: 72px 20px; }
+    .nf-links { grid-template-columns: 1fr; }
+  }
 </style>
-<div class="d139-wf"><div class="body">
-<section class="_404-section"><div class="w-layout-blockcontainer container w-container"><div class="_404-logo-div"><a class="brand-link w-inline-block" href="#"><img alt="Logo" class="logo" loading="lazy" src="{{ASSETS}}wf/final-logo-1.png" width="263"/></a></div></div><div class="w-layout-blockcontainer container w-container"><div class="_404-heading-div"><h1 class="h1-heading"><span class="gradient-text">404 ERROR</span> <span class="h1-span">PAGE NOT FOUND</span></h1><p class="paragraph">The page you are looking for could not be found</p><div class="_404-button-div"><a class="common-button w-inline-block" data-w-id="fa6cc1c5-af67-894c-abf9-cdcc647c2ac4" href="#"><div class="button-arrow-div"><img alt="" class="button-arrow back-button" loading="lazy" src="{{ASSETS}}wf/button-arrow.svg"/></div><div class="button-div"><div>BACK TO HOME</div></div></a></div></div></div><section class="footer"><div class="bottom-footer-wrapper"><div class="w-layout-blockcontainer container w-container"><div class="bottom-footer-div"><div class="footer-detail-div"><a class="footer-link-block w-inline-block" href="#"><img alt="Logo" class="logo" loading="lazy" src="{{ASSETS}}wf/final-logo-1.png" width="116"/></a></div></div></div></div></section></section>
-</div></div>
-<script src="{{BASE}}webflow/wf-lite.js"></script>
+
+<div class="d139-404">
+  <div class="nf-banner">
+    <a href="mailto:define139@gmail.com">define139@gmail.com</a>
+    <span class="sep hide-sm">/</span>
+    <a class="hide-sm" href="tel:+13043207869">(304) 320-7869</a>
+  </div>
+
+  <nav class="nf-nav">
+    <div class="nf-nav-inner">
+      <a href="https://www.define139.com"><img src="{{ASSETS}}logo.png" alt="Define139 Training &amp; Fitness"/></a>
+      <ul class="nf-nav-links">
+        <li><a href="/womens-strength-studio">The Gym</a></li>
+        <li><a href="/metabolic-mapping-online-programs">Online Coaching</a></li>
+        <li><a href="/gym-membership-selection">Pricing</a></li>
+      </ul>
+      <a class="nf-pill" href="https://www.define139.com">Home</a>
+    </div>
+  </nav>
+
+  <main class="nf-main">
+    <div class="nf-big" aria-hidden="true">404</div>
+    <div class="nf-content">
+      <p class="nf-eyebrow">404 &middot; Page not found</p>
+      <h1>Off the Plan? <span>No Problem.</span></h1>
+      <p>We couldn&rsquo;t find the page you were looking for. It may have moved, or the link may be out of date. Your next step is always a place to continue.</p>
+      <div class="nf-btns">
+        <a class="nf-pill" href="https://www.define139.com">Back to Home &#8599;</a>
+        <a class="nf-pill-outline" href="mailto:define139@gmail.com">Contact Us</a>
+      </div>
+      <div class="nf-links">
+        <a class="nf-link" href="/womens-strength-studio"><small>In person</small><b>Women&rsquo;s Strength Studio</b></a>
+        <a class="nf-link" href="/metabolic-mapping-online-programs"><small>Anywhere</small><b>Online Coaching</b></a>
+        <a class="nf-link" href="/macro-calculator-define139"><small>Free tool</small><b>Macro Calculator</b></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="nf-footer">&copy; 2026 <strong>Define139 Training &amp; Fitness</strong> &nbsp;|&nbsp; All Rights Reserved</footer>
+</div>

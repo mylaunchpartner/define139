@@ -1,19 +1,608 @@
 <!-- Live URL: /macro-calculator-define139 -->
 <!--
-  Rebuilt from the Webflow designer page (published HTML pulled Nov 10, 2026,
-  MST, UTC-07:00). Styles come from webflow/site.css (scoped under .d139-wf);
-  menus, FAQs, tabs, sliders and video popups from webflow/wf-lite.js.
-  Forms are GHL embeds placed in the .d139-form-slot elements.
+  Free Macro Calculator. Rebuilt Dec 15, 2026 (MST, UTC-07:00) in the same
+  style as the coaching and home pages (replaces the Webflow-style rebuild and
+  the Inch Calculator widget). The calculator runs on this page: Mifflin-St Jeor
+  for women, an activity multiplier, a goal adjustment, then protein first,
+  fat at 30% of calories and carbs from what is left.
 -->
-<link rel="stylesheet" href="{{BASE}}webflow/site.css">
 <style>
-  /* Full-width breakout: escapes any GHL section / row / column container */
-  .d139-wf { position: relative; width: 100vw; max-width: 100vw; left: 50%; right: 50%;
-    margin-left: -50vw !important; margin-right: -50vw !important; overflow-x: hidden; }
-  .d139-form-slot iframe { width: 100%; border: 0; }
+  .d139-mc *, .d139-mc *::before, .d139-mc *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .d139-mc {
+    --gold: #e0bf44;
+    --blue: #5f869c;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card-bg: #161616;
+    --line: #242424;
+    --white: #ffffff;
+    --gray: #8c8c8c;
+    width: 100%;
+    position: relative;
+    overflow-x: hidden;
+    font-family: 'Arial', 'Helvetica Neue', sans-serif;
+    background-color: var(--black);
+    color: var(--white);
+    line-height: 1.5;
+  }
+  html, body { overflow-x: hidden; }
+  .d139-mc a { color: inherit; }
+  .d139-mc img { max-width: 100%; display: block; }
+
+  /* ── Banner ── */
+  .mc-banner {
+    background: var(--gold); color: var(--black);
+    padding: 12px 20px; text-align: center;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .mc-banner a { color: var(--black); text-decoration: none; }
+  .mc-banner .sep { margin: 0 12px; opacity: 0.45; }
+
+  /* ── Nav ── */
+  .mc-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.97);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid #1e1e1e;
+  }
+  .mc-nav-inner {
+    max-width: 1400px; margin: 0 auto; padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .mc-nav-logo img { height: 56px; width: auto; }
+  .mc-nav-links { list-style: none; display: flex; gap: 32px; }
+  .mc-nav-links a {
+    text-decoration: none; font-size: 0.86rem; font-weight: 700;
+    letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.72; transition: opacity .2s;
+  }
+  .mc-nav-links a:hover { opacity: 1; }
+  .mc-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold); color: var(--black) !important;
+    font-size: 0.86rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 13px 26px; border-radius: 50px; text-decoration: none; white-space: nowrap;
+    border: 0; cursor: pointer; font-family: inherit; transition: background-color .2s;
+  }
+  .mc-pill:hover { background: #f0d060; }
+  .mc-pill-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: var(--white) !important; border: 1.5px solid #3a3a3a;
+    font-size: 0.86rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 13px 26px; border-radius: 50px; text-decoration: none; white-space: nowrap;
+    transition: border-color .2s, color .2s;
+  }
+  .mc-pill-outline:hover { border-color: var(--gold); color: var(--gold) !important; }
+
+  /* ── Shared section bits ── */
+  .mc-wrap { max-width: 1180px; margin: 0 auto; padding: 0 60px; }
+  .mc-eyebrow {
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px;
+  }
+  .mc-h2 {
+    font-size: clamp(2.1rem, 4.4vw, 3.4rem); font-weight: 900; line-height: 1.02;
+    text-transform: uppercase; letter-spacing: -0.02em;
+  }
+  .mc-h2 .gold { color: var(--gold); }
+  .mc-lead { color: var(--gray); font-size: 1.08rem; line-height: 1.75; }
+
+  /* ── Hero ── */
+  .mc-hero {
+    position: relative; padding: 96px 0 72px;
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(224,191,68,0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(95,134,156,0.14), transparent 60%),
+      #070707;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .mc-hero h1 {
+    font-size: clamp(3rem, 7.6vw, 6rem); font-weight: 900; line-height: 0.95;
+    text-transform: uppercase; letter-spacing: -0.03em; margin-bottom: 26px;
+  }
+  .mc-hero h1 span { display: block; }
+  .mc-hero h1 .gold { color: var(--gold); }
+  .mc-hero .mc-lead { max-width: 620px; margin-bottom: 34px; }
+  .mc-hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* ── Calculator ── */
+  .mc-calc-sec { padding: 88px 0; background: var(--dark); }
+  .mc-calc {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    background: var(--card-bg); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  }
+  .mc-form { padding: 44px 44px 40px; border-right: 1px solid var(--line); }
+  .mc-form h3, .mc-results h3 {
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 26px;
+  }
+  .mc-field { margin-bottom: 22px; }
+  .mc-label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 10px; color: #d8d8d8;
+  }
+  .mc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mc-input-wrap { position: relative; }
+  .mc-input, .mc-select {
+    width: 100%; height: 52px; background: #0d0d0d; color: var(--white);
+    border: 1px solid #2c2c2c; border-radius: 10px; padding: 0 16px;
+    font-size: 1rem; font-family: inherit; outline: none; transition: border-color .2s;
+    -webkit-appearance: none; appearance: none;
+  }
+  .mc-input:focus, .mc-select:focus { border-color: var(--gold); }
+  .mc-input-wrap .unit {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--gray); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none;
+  }
+  .mc-input-wrap .mc-input { padding-right: 46px; }
+  .mc-select {
+    padding-right: 42px; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+    background-position: calc(100% - 22px) 23px, calc(100% - 16px) 23px;
+    background-size: 6px 6px; background-repeat: no-repeat;
+  }
+  .mc-select option { background: #111; color: #fff; }
+
+  .mc-toggle { display: inline-flex; background: #0d0d0d; border: 1px solid #2c2c2c; border-radius: 50px; padding: 3px; }
+  .mc-toggle button {
+    border: 0; background: transparent; color: var(--gray); cursor: pointer;
+    font: 700 0.72rem/1 Arial, sans-serif; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 7px 12px; border-radius: 50px;
+  }
+  .mc-toggle button.on { background: var(--gold); color: var(--black); }
+
+  .mc-goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mc-goal {
+    border: 1px solid #2c2c2c; background: #0d0d0d; border-radius: 12px; padding: 14px 10px;
+    text-align: center; cursor: pointer; color: var(--white); font-family: inherit;
+    transition: border-color .2s, background-color .2s;
+  }
+  .mc-goal strong { display: block; font-size: 0.86rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+  .mc-goal span { font-size: 0.76rem; color: var(--gray); }
+  .mc-goal.on { border-color: var(--gold); background: rgba(224,191,68,0.08); }
+  .mc-goal.on strong { color: var(--gold); }
+
+  .mc-err { color: #ff8a7a; font-size: 0.88rem; min-height: 1.2em; margin: 4px 0 14px; }
+  .mc-form .mc-pill { width: 100%; justify-content: center; padding: 17px 26px; font-size: 0.92rem; }
+
+  .mc-results { padding: 44px; display: flex; flex-direction: column; background: linear-gradient(180deg, #171717, #121212); }
+  .mc-cal { border-bottom: 1px solid var(--line); padding-bottom: 26px; margin-bottom: 26px; }
+  .mc-cal-num { font-size: clamp(3rem, 6vw, 4.4rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+  .mc-cal-num small { font-size: 1rem; font-weight: 700; color: var(--gray); letter-spacing: 0.1em; margin-left: 6px; }
+  .mc-cal-note { color: var(--gray); font-size: 0.92rem; margin-top: 10px; }
+  .mc-macro { margin-bottom: 22px; }
+  .mc-macro-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; }
+  .mc-macro-name { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .mc-macro-g { font-size: 1.7rem; font-weight: 900; }
+  .mc-macro-g small { font-size: 0.82rem; color: var(--gray); font-weight: 700; margin-left: 3px; }
+  .mc-bar { height: 8px; background: #262626; border-radius: 8px; overflow: hidden; }
+  .mc-bar i { display: block; height: 100%; width: 0; border-radius: 8px; transition: width .6s ease; }
+  .mc-macro-sub { font-size: 0.8rem; color: var(--gray); margin-top: 7px; }
+  .c-protein { background: var(--gold); }
+  .c-carbs { background: var(--blue); }
+  .c-fat { background: #d9d9d9; }
+  .mc-meals {
+    margin-top: auto; background: #0d0d0d; border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center;
+  }
+  .mc-meals p { grid-column: 1 / -1; font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .mc-meals b { display: block; font-size: 1.2rem; }
+  .mc-meals span { font-size: 0.74rem; color: var(--gray); letter-spacing: 0.08em; text-transform: uppercase; }
+  .mc-empty .mc-cal-num, .mc-empty .mc-macro-g, .mc-empty .mc-meals b { color: #3a3a3a; }
+
+  .mc-disclaimer { color: #6a6a6a; font-size: 0.82rem; line-height: 1.6; margin-top: 22px; text-align: center; }
+
+  /* ── How to use ── */
+  .mc-how { padding: 96px 0; background: var(--black); }
+  .mc-how-head { max-width: 680px; margin-bottom: 52px; }
+  .mc-how-head .mc-lead { margin-top: 18px; }
+  .mc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .mc-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 34px 30px; position: relative; overflow: hidden; }
+  .mc-card .num { position: absolute; right: 22px; top: 12px; font-size: 4.2rem; font-weight: 900; color: #222; line-height: 1; }
+  .mc-card h4 { font-size: 1.02rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 6px 0 12px; position: relative; }
+  .mc-card h4 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; vertical-align: 1px; }
+  .mc-card p { color: var(--gray); font-size: 0.97rem; line-height: 1.7; position: relative; }
+
+  /* ── Coaching CTA ── */
+  .mc-cta { background: var(--gold); color: var(--black); padding: 84px 0; }
+  .mc-cta-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+  .mc-cta .mc-eyebrow { color: var(--black); opacity: 0.7; }
+  .mc-cta .mc-h2 { color: var(--black); }
+  .mc-cta p { font-size: 1.06rem; line-height: 1.75; margin-top: 18px; color: #2a2a2a; }
+  .mc-cta-list { list-style: none; }
+  .mc-cta-list li {
+    display: flex; gap: 14px; align-items: flex-start; padding: 15px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.14); font-weight: 700; font-size: 1rem;
+  }
+  .mc-cta-list li::before {
+    content: '\2713'; flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--black); color: var(--gold); font-size: 0.8rem;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .mc-cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .mc-btn-black {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--black); color: var(--white) !important;
+    font-size: 0.86rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 15px 28px; border-radius: 50px; text-decoration: none;
+  }
+  .mc-btn-line {
+    display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--black) !important;
+    border: 1.5px solid var(--black); font-size: 0.86rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 14px 26px; border-radius: 50px; text-decoration: none;
+  }
+
+  /* ── App strip ── */
+  .mc-app { padding: 72px 0; background: var(--dark); border-bottom: 1px solid #1a1a1a; }
+  .mc-app-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+  .mc-app .mc-lead { margin-top: 12px; max-width: 560px; }
+  .mc-stores { display: flex; gap: 12px; flex-wrap: wrap; }
+  .mc-store {
+    display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 12px;
+    background: #000; border: 1px solid #333; text-decoration: none; color: #fff !important; transition: border-color .2s;
+  }
+  .mc-store:hover { border-color: var(--gold); }
+  .mc-store img { width: 26px; height: 26px; }
+  .mc-store small { display: block; font-size: 0.66rem; color: #aaa; letter-spacing: 0.04em; }
+  .mc-store b { font-size: 1.02rem; }
+
+  /* ── Contact ── */
+  .mc-contact { padding: 96px 0; background: #0f0f0f; text-align: center; }
+  .mc-contact .mc-eyebrow { color: var(--gray); }
+  .mc-contact .mc-lead { max-width: 560px; margin: 16px auto 36px; }
+  .mc-contact-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+  .mc-contact-meta {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 900px; margin: 52px auto 0; text-align: left;
+  }
+  .mc-meta { background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 24px 24px; }
+  .mc-meta h5 { font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .mc-meta p { color: #cfcfcf; font-size: 0.94rem; line-height: 1.7; }
+  .mc-meta a { text-decoration: none; }
+  .mc-meta a:hover { color: var(--gold); }
+
+  .mc-footer {
+    background: var(--black); border-top: 1px solid #1a1a1a; padding: 28px 20px; text-align: center;
+    font-size: 0.86rem; color: #555; letter-spacing: 0.08em;
+  }
+  .mc-footer strong { color: var(--gold); }
+
+  /* ── Responsive ── */
+  @media (max-width: 980px) {
+    .mc-calc { grid-template-columns: 1fr; }
+    .mc-form { border-right: 0; border-bottom: 1px solid var(--line); }
+    .mc-cards { grid-template-columns: 1fr; }
+    .mc-cta-grid, .mc-app-grid { grid-template-columns: 1fr; gap: 32px; }
+    .mc-contact-meta { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .mc-nav-links { display: none; }
+    .mc-nav-inner { padding: 14px 20px; }
+    .mc-nav-logo img { height: 44px; }
+    .mc-nav .mc-pill { padding: 11px 18px; font-size: 0.78rem; }
+    .mc-wrap { padding: 0 20px; }
+    .mc-banner { font-size: 0.74rem; letter-spacing: 0.06em; }
+    .mc-banner .hide-sm { display: none; }
+    .mc-hero { padding: 64px 0 52px; }
+    .mc-calc-sec, .mc-how, .mc-contact { padding: 64px 0; }
+    .mc-cta { padding: 64px 0; }
+    .mc-form, .mc-results { padding: 30px 22px; }
+    .mc-goals { grid-template-columns: 1fr; }
+    .mc-goal { display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 14px 16px; }
+    .mc-goal strong { margin: 0; }
+  }
 </style>
-<div class="d139-wf"><div class="body">
-<div class="header w-nav" data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" data-w-id="672ff645-1b6d-c9f2-1bd6-4ce48d14a9c8" role="banner"><div class="top-banner-section"><div class="w-layout-blockcontainer container w-container"><div class="top-banner-wrapper"><div class="top-banner-main-div"><div class="banner-text">DEFINE139@GMAIL.COM</div><div class="banner-text">/</div><div class="banner-text">(304) 320 - 7869</div></div><div class="top-banner-main-div"><div class="banner-text">MONDAY - THURSDAY [ 5:30 AM - 7 PM ]   /   FRIDAY [ 5:30 AM - 2 PM ]</div><div class="banner-text">/</div><div class="banner-text">SATURDAY [ 7 AM - 12 PM ]   /  SUNDAY [CLOSED]  </div></div></div></div></div><div class="container w-container"><div class="nav-wrapper"><a class="brand-link w-nav-brand" href="#"><img alt="Logo" class="logo" loading="lazy" src="{{ASSETS}}wf/final-logo-1.png" width="221"/></a><nav class="nav-menu w-nav-menu" role="navigation"><div class="nav-link-div"><a class="nav-link w-nav-link" href="#">About the gym</a><a class="nav-link w-nav-link" href="#">online SERVICES</a><a class="nav-link w-nav-link" href="#">all PRICING</a></div></nav><div class="nav-button-div"><a class="common-button mobile-hide w-inline-block" data-w-id="d6bd6d62-b5bc-3efd-5be5-079d7dc04c33" href="/metabolic-mapping"><div class="button-div nav-button-div"><div>Online Coaching</div></div><div class="button-arrow-div"><img alt="" class="button-arrow" loading="lazy" src="{{ASSETS}}wf/button-arrow.svg"/></div></a><div class="menu-button w-nav-button"><div class="menu-toggle"><svg aria-hidden="true" fill="none" height="100%" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="100%"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></div></div></div></div></div></div><section class="section"><div class="w-layout-blockcontainer container w-container"><div class="common-heading-div text-center"><h2 class="h2-heading"><span class="h2-span gradient-text" data-w-id="c67392e7-2f0d-4d7f-dec5-e3b0a4202247">TAKE CHARGE OF YOUR NUTRITION!</span><span class="h2-span-block" data-w-id="c67392e7-2f0d-4d7f-dec5-e3b0a4202249">FREE MACRO CALCULATOR</span></h2></div></div></section><section class="section-4"><div class="div-block-8"><div class="div-block-7"><div class="w-embed w-script"><div data-ch="950" data-ct="macros" data-cv="MTE3Njc4NzYzMDA=" data-cw="100%" id="inch-calculator-icw"><div id="inch-calculator-icwh">Macros Calculator</div><div id="inch-calculator-icwf"><a href="https://www.inchcalculator.com/macros-calculator/" id="inch-calculator-icwi" target="_blank"><img alt="Inch Calculator Logo" height="49" id="inch-calculator-icwl" src="https://cdn.inchcalculator.com/e/inch-calculator-logo-tiny.png" width="40"/><span id="inch-calculator-icwb">Inch Calculator</span></a></div></div><script async="" defer="" src="https://cdn.inchcalculator.com/e/widgets.min.js"></script></div></div></div></section><section class="section" id="Get-In-Touch-Section"><div class="w-layout-blockcontainer container w-container"><div class="w-layout-grid contact-grid"><div class="contact-div" id="w-node-fe073bda-e116-8e1f-a891-c68a5162baa0-74dd9877"><div class="contact-detail-div"><div class="common-heading-div"><h2 class="h2-heading" data-w-id="2a59ddfa-11b8-6ee7-4474-93387a3de88e">GET IN TOUCH</h2><p class="paragraph contact-paragraph" data-w-id="5626c522-88bc-b3e6-5f29-1b23e1171d92">Have a question? Want to visit? We’re here to help you take the first step.</p></div><div class="contact-info-div"><div class="paragraph" data-w-id="5c18ef4d-be0b-faa5-97bd-83a09c222928">Address and Hours:</div><div class="contact-location-div"><div class="contact-info" data-w-id="29dd096c-9a20-eb58-78ed-d4fae5fcc364"><div class="large-paragraph white-color location-text">495 Blue Prince Rd Suite 110,<br/>Bluefield, WV 24701<br/><br/>Monday - Thursday [ 5:30 AM - 7 PM ]<br/>Friday [ 5:30 AM - 2 PM ]<br/>Saturday [7 AM - 12 PM]<br/>Sunday [Closed]</div></div></div></div><div class="contact-info-div"><div class="paragraph" data-w-id="2145777e-0472-5248-081b-2b7a0bcaaa2b">Call us!</div><div class="contact-location-div flex" data-w-id="2145777e-0472-5248-081b-2b7a0bcaaa2d"><div class="call-div"><div class="large-paragraph white-color location-text">+1 304-320-7869</div></div></div></div><div class="contact-info-div"><div class="paragraph" data-w-id="33a6bd53-e4d1-d59a-a0e7-1ec8eed7c37d">Follow us:</div><div class="social-media-div" data-w-id="57670c66-39eb-0d0f-40b1-d2da2ba55f12"><a class="social-media-link w-inline-block" href="https://www.instagram.com/greta_onlinehealthcoach/" target="_blank"><img alt="" class="social-media-icon" loading="lazy" src="{{ASSETS}}wf/instagram.svg"/><div class="large-paragraph white-color">Instagram</div></a><a class="social-media-link w-inline-block" href="https://www.facebook.com/Define139WomensStrengthStudio" target="_blank"><img alt="" class="social-media-icon" loading="lazy" src="{{ASSETS}}wf/facebook.svg"/><div class="large-paragraph white-color">Facebook</div></a><a class="social-media-link w-inline-block" href="https://www.youtube.com/channel/UCWltGqhe58sFhPBHJYKbckg" target="_blank"><img alt="" class="social-media-icon" loading="lazy" src="{{ASSETS}}wf/youtube.svg"/><div class="large-paragraph white-color">YouTube</div></a></div></div></div></div><div class="contact-div"><div class="contact-form-div"><div class="common-heading-div"><h2 class="h2-heading" data-w-id="ac375f03-aaec-710d-24e7-3129a160b3c1">SEND A MESSAGE</h2><p class="paragraph contact-form-paragraph" data-w-id="9c0709b5-2424-b458-a65c-8bf02ef3ada5">We're here to support you on your fitness journey and answer any questions or concerns you may have.</p><p class="paragraph contact-form-paragraph" data-w-id="661ca359-1c43-bd94-e248-b488c407e0d5">Feel free to get in touch with us through the following contact options.</p></div><div class="d139-form-slot" data-form="contact"><!-- GHL form "Default Contact Capture Form": edit fields, consent and redirect in GHL > Sites > Forms --><iframe src="https://api.leadconnectorhq.com/widget/form/G854FVD4QAsgNOOLtkzs" style="width:100%;height:100%;border:none;border-radius:8px;min-height:560px" id="inline-G854FVD4QAsgNOOLtkzs" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Default Contact Capture Form" data-height="undefined" data-layout-iframe-id="inline-G854FVD4QAsgNOOLtkzs" data-form-id="G854FVD4QAsgNOOLtkzs" title="Default Contact Capture Form"></iframe></div><div class="contact-info-div mail-div"><div class="paragraph contact-mail-text" data-w-id="a9a96ad2-4edc-3f4a-da66-15e5f864c8fe">If you'd rather get started with an email, write to us at <a class="paragraph mail-link" href="mailto:sales@hyperfit.com">define139@gmail.com</a></div></div></div></div></div></div></section><section class="section newsletter-section"><div class="w-layout-blockcontainer container w-container"><div class="newsletter-wrapper" data-w-id="705c4249-6ac1-b130-1c16-5ae68a9063bb"><div class="w-layout-grid newsletter-grid"><div class="newsletter-div"><div class="newsletter-detail-div"><h2 class="h2-heading"><span class="h2-span-block">DOWNLOAD OUR</span><span class="newsletter-heading-text">DEFINE139 GYM APP</span></h2><p class="large-paragraph">Stay connected to your fitness journey — anytime, anywhere. Our app brings convenience, clarity, and control right to your fingertips.</p><div class="newsletter-list-wrapper"><div class="newsletter-list-div"><img alt="" class="check-icon" loading="lazy" src="{{ASSETS}}wf/check.svg"/><div class="paragraph white-color newsletter-list-text">View your training schedules instantly</div></div><div class="newsletter-list-div"><img alt="" class="check-icon" loading="lazy" src="{{ASSETS}}wf/check.svg"/><div class="paragraph white-color newsletter-list-text">Track workouts, nutrition and progress</div></div></div><div class="app-icon-div"><a class="app-icon-link w-inline-block" href="https://play.google.com/store/apps/details?id=com.trainerize.define139virtualgymcoach" target="_blank"><img alt="" class="app-icon-image" loading="lazy" src="{{ASSETS}}wf/play-store.svg"/></a><a class="app-icon-link w-inline-block" href="https://apps.apple.com/us/app/define139-training-and-fitness/id6752301620" target="_blank"><img alt="" class="app-icon-image" loading="lazy" src="{{ASSETS}}wf/app-store.svg"/></a></div></div></div><div class="newsletter-div"><div class="app-image-div"><img alt="Define139 Training and Fitness app screens" class="app-image" height="590" loading="lazy" src="{{ASSETS}}wf/define139-app-mockup.png"/></div></div></div></div></div></section><section class="footer"><div class="w-layout-blockcontainer container w-container"><div class="footer-wrapper"><div class="w-layout-grid footer-grid"><div class="footer-div" data-w-id="9dd9c5f0-7db1-fa62-555b-23097a4650c6" id="w-node-_9dd9c5f0-7db1-fa62-555b-23097a4650c6-74dd9877"><div class="footer-detail-div"><a class="footer-link-block w-inline-block" href="#"><img alt="Logo" class="logo" loading="lazy" src="{{ASSETS}}wf/final-logo-1.png" width="200"/></a></div></div><div class="footer-div" data-w-id="951a5133-a12d-a360-3bfe-4b47aa16edea"><div class="top-button-div"><a class="common-button w-inline-block" data-w-id="b950a21d-aed3-a5bd-8184-0bc59604f978" href="#"><div class="button-div"><div>BACK TO TOP</div></div><div class="button-arrow-div"><img alt="" class="button-arrow arrow-rotate" loading="lazy" src="{{ASSETS}}wf/button-arrow.svg"/></div></a></div></div></div></div></div><div class="bottom-footer-wrapper"><div class="w-layout-blockcontainer container w-container"><div class="bottom-footer-div"><div class="copy-right-info-div"><div class="copy-right-info" data-w-id="b591b507-179b-1147-3274-99e0aaab6bca"><img alt="" class="copy-right-icon" loading="lazy" src="{{ASSETS}}wf/4-9-1080-x-1080-px.png" width="44"/><div class="paragraph copy-right-text">Web Design by <a class="paragraph copy-right-link" href="https://flowcub.com/?utm_source=webflow&amp;utm_medium=hyperfit" target="_blank">MYLAUNCHPARTNER</a></div></div></div><div class="sub-heading-text" data-w-id="45ec3d7b-fbd1-1a58-fde2-7015b31c7501">© 2025. ALL RIGHTS RESERVED.</div></div></div></div></section>
-</div></div>
-<script src="{{BASE}}webflow/wf-lite.js"></script>
-<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+
+<div class="d139-mc">
+
+  <div class="mc-banner">
+    <a href="mailto:define139@gmail.com">define139@gmail.com</a>
+    <span class="sep hide-sm">/</span>
+    <a class="hide-sm" href="tel:+13043207869">(304) 320-7869</a>
+  </div>
+
+  <nav class="mc-nav">
+    <div class="mc-nav-inner">
+      <a class="mc-nav-logo" href="https://www.define139.com">
+        <img src="{{ASSETS}}logo.png" alt="Define139 Training &amp; Fitness"/>
+      </a>
+      <ul class="mc-nav-links">
+        <li><a href="/womens-strength-studio">The Gym</a></li>
+        <li><a href="/metabolic-mapping-online-programs">Online Coaching</a></li>
+        <li><a href="/gym-membership-selection">Pricing</a></li>
+      </ul>
+      <a class="mc-pill" href="#mc-calc">Calculate</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="mc-hero">
+    <div class="mc-wrap">
+      <p class="mc-eyebrow">Free Macro Calculator</p>
+      <h1><span>Know Your</span><span class="gold">Numbers.</span></h1>
+      <p class="mc-lead">Find a starting point for your daily calories, protein, carbs and fat in under a minute. Built for women who want to build strength, lose body fat and fuel well, without extremes.</p>
+      <div class="mc-hero-btns">
+        <a class="mc-pill" href="#mc-calc">Get My Macros &#8595;</a>
+        <a class="mc-pill-outline" href="#mc-how">How to Use Them</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section class="mc-calc-sec" id="mc-calc">
+    <div class="mc-wrap">
+      <div class="mc-calc">
+        <form class="mc-form" id="mcForm" novalidate>
+          <h3>Your Details</h3>
+
+          <div class="mc-field">
+            <div class="mc-label">Units
+              <div class="mc-toggle" role="group" aria-label="Units">
+                <button type="button" class="on" data-units="us">lb / ft</button>
+                <button type="button" data-units="metric">kg / cm</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mc-row">
+            <div class="mc-field">
+              <label class="mc-label" for="mcAge">Age</label>
+              <div class="mc-input-wrap"><input class="mc-input" id="mcAge" type="number" inputmode="numeric" min="18" max="90" placeholder="45"/><span class="unit">yrs</span></div>
+            </div>
+            <div class="mc-field">
+              <label class="mc-label" for="mcWeight">Weight</label>
+              <div class="mc-input-wrap"><input class="mc-input" id="mcWeight" type="number" inputmode="decimal" placeholder="160"/><span class="unit" id="mcWUnit">lb</span></div>
+            </div>
+          </div>
+
+          <div class="mc-field">
+            <span class="mc-label">Height</span>
+            <div class="mc-row" id="mcHeightUS">
+              <div class="mc-input-wrap"><input class="mc-input" id="mcFt" type="number" inputmode="numeric" placeholder="5" aria-label="Height in feet"/><span class="unit">ft</span></div>
+              <div class="mc-input-wrap"><input class="mc-input" id="mcIn" type="number" inputmode="numeric" placeholder="5" aria-label="Height in inches"/><span class="unit">in</span></div>
+            </div>
+            <div class="mc-input-wrap" id="mcHeightM" style="display:none"><input class="mc-input" id="mcCm" type="number" inputmode="numeric" placeholder="165" aria-label="Height in centimeters"/><span class="unit">cm</span></div>
+          </div>
+
+          <div class="mc-field">
+            <label class="mc-label" for="mcActivity">Activity Level</label>
+            <select class="mc-select" id="mcActivity">
+              <option value="1.2">Mostly sitting &middot; little exercise</option>
+              <option value="1.375" selected>Light &middot; exercise 1&ndash;3 days a week</option>
+              <option value="1.55">Moderate &middot; exercise 3&ndash;5 days a week</option>
+              <option value="1.725">Very active &middot; hard exercise 6&ndash;7 days a week</option>
+              <option value="1.9">Extra active &middot; physical job plus training</option>
+            </select>
+          </div>
+
+          <div class="mc-field">
+            <span class="mc-label">Your Goal</span>
+            <div class="mc-goals">
+              <button type="button" class="mc-goal on" data-goal="lose"><strong>Lose Fat</strong><span>Gentle deficit</span></button>
+              <button type="button" class="mc-goal" data-goal="maintain"><strong>Maintain</strong><span>Fuel &amp; recover</span></button>
+              <button type="button" class="mc-goal" data-goal="build"><strong>Build</strong><span>Add muscle</span></button>
+            </div>
+          </div>
+
+          <p class="mc-err" id="mcErr" role="alert"></p>
+          <button class="mc-pill" type="submit">Calculate My Macros</button>
+        </form>
+
+        <div class="mc-results mc-empty" id="mcResults" aria-live="polite">
+          <h3>Your Daily Targets</h3>
+          <div class="mc-cal">
+            <div class="mc-cal-num"><span id="rCal">&mdash;</span><small>CALORIES / DAY</small></div>
+            <p class="mc-cal-note" id="rNote">Fill in your details to see your numbers.</p>
+          </div>
+
+          <div class="mc-macro">
+            <div class="mc-macro-top"><span class="mc-macro-name">Protein</span><span class="mc-macro-g"><span id="rP">&mdash;</span><small>g</small></span></div>
+            <div class="mc-bar"><i class="c-protein" id="bP"></i></div>
+            <p class="mc-macro-sub" id="sP">Builds and protects muscle</p>
+          </div>
+          <div class="mc-macro">
+            <div class="mc-macro-top"><span class="mc-macro-name">Carbs</span><span class="mc-macro-g"><span id="rC">&mdash;</span><small>g</small></span></div>
+            <div class="mc-bar"><i class="c-carbs" id="bC"></i></div>
+            <p class="mc-macro-sub" id="sC">Fuels your training</p>
+          </div>
+          <div class="mc-macro">
+            <div class="mc-macro-top"><span class="mc-macro-name">Fat</span><span class="mc-macro-g"><span id="rF">&mdash;</span><small>g</small></span></div>
+            <div class="mc-bar"><i class="c-fat" id="bF"></i></div>
+            <p class="mc-macro-sub" id="sF">Supports hormones and energy</p>
+          </div>
+
+          <div class="mc-meals">
+            <p>Per meal &middot; 3 meals a day</p>
+            <div><b id="mP">&mdash;</b><span>Protein</span></div>
+            <div><b id="mC">&mdash;</b><span>Carbs</span></div>
+            <div><b id="mF">&mdash;</b><span>Fat</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="mc-disclaimer">These numbers are an estimate and a starting point, not medical advice. If you are pregnant, nursing, managing a health condition or taking medication that affects appetite or weight, talk with your healthcare provider first.</p>
+    </div>
+  </section>
+
+  <!-- How to use -->
+  <section class="mc-how" id="mc-how">
+    <div class="mc-wrap">
+      <div class="mc-how-head">
+        <p class="mc-eyebrow">Putting it into practice</p>
+        <h2 class="mc-h2">Start With Protein. <span class="gold">Build From There.</span></h2>
+        <p class="mc-lead">You don&rsquo;t have to hit every number perfectly. Consistency beats perfection, so begin with the habits that matter most.</p>
+      </div>
+      <div class="mc-cards">
+        <div class="mc-card">
+          <span class="num">01</span>
+          <h4><span class="dot c-protein"></span>Protein First</h4>
+          <p>Build each meal around a palm-sized (or two) portion of protein: chicken, fish, eggs, Greek yogurt, cottage cheese or lean beef. It keeps you full and protects the muscle you&rsquo;re working to build.</p>
+        </div>
+        <div class="mc-card">
+          <span class="num">02</span>
+          <h4><span class="dot c-carbs"></span>Carbs Are Fuel</h4>
+          <p>Carbs aren&rsquo;t the enemy. Choose fruit, potatoes, rice, oats and beans, and put more of them around your workouts when your body uses them best.</p>
+        </div>
+        <div class="mc-card">
+          <span class="num">03</span>
+          <h4><span class="dot c-fat"></span>Track, Then Adjust</h4>
+          <p>Log your food for two to three weeks and watch your energy, strength and measurements, not just the scale. If progress stalls, adjust in small steps rather than cutting hard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coaching CTA -->
+  <section class="mc-cta">
+    <div class="mc-wrap mc-cta-grid">
+      <div>
+        <p class="mc-eyebrow">Want help hitting your numbers?</p>
+        <h2 class="mc-h2">Numbers Are a Start. Coaching Makes Them Stick.</h2>
+        <p>Our online nutrition and fitness coaches turn your macros into a plan that fits real life, then adjust it with you every week. Choose group coaching for community and accountability, or personal coaching for one-on-one guidance.</p>
+        <div class="mc-cta-btns">
+          <a class="mc-btn-black" href="https://api.leadconnectorhq.com/widget/bookings/metabolic-mapping-info-call" target="_blank" rel="noopener">Book a Free Call &#8599;</a>
+          <a class="mc-btn-line" href="/online-membership-selection">See Coaching Plans</a>
+        </div>
+      </div>
+      <ul class="mc-cta-list">
+        <li>Individualized nutrition and habit goals</li>
+        <li>Home or gym workouts in the Define139 app</li>
+        <li>Weekly check-ins with progress reviews</li>
+        <li>Encouragement without fluff, kindness with accountability</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section class="mc-app">
+    <div class="mc-wrap mc-app-grid">
+      <div>
+        <p class="mc-eyebrow">Track it in one place</p>
+        <h2 class="mc-h2" style="font-size:clamp(1.8rem,3.4vw,2.5rem)">The Define139 App</h2>
+        <p class="mc-lead">Log your meals, follow your workouts and see your progress, all in the Define139 Training and Fitness app.</p>
+      </div>
+      <div class="mc-stores">
+        <a class="mc-store" href="https://apps.apple.com/us/app/define139-training-and-fitness/id6752301620" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.03-2.7 2.2-4 2.3-4.07-1.26-1.84-3.21-2.09-3.9-2.12-1.66-.17-3.24.98-4.08.98-.85 0-2.14-.96-3.52-.93-1.81.03-3.48 1.05-4.41 2.67-1.88 3.26-.48 8.08 1.35 10.72.9 1.29 1.96 2.74 3.36 2.69 1.35-.05 1.86-.87 3.49-.87s2.09.87 3.51.84c1.45-.02 2.37-1.31 3.26-2.61 1.03-1.5 1.45-2.95 1.47-3.03-.03-.01-2.82-1.08-2.85-4.29zM13.7 4.67c.74-.9 1.24-2.15 1.1-3.4-1.07.04-2.36.71-3.13 1.61-.69.79-1.29 2.07-1.13 3.29 1.19.09 2.41-.61 3.16-1.5z"/></svg>
+          <span><small>Download on the</small><b>App Store</b></span>
+        </a>
+        <a class="mc-store" href="https://play.google.com/store/apps/details?id=com.trainerize.define139virtualgymcoach" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.4 12 3.6 22.2c-.35-.2-.6-.6-.6-1.1V2.9c0-.5.25-.9.6-1.1z"/><path fill="#fbbc04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285f4" d="M3.6 22.2 13.4 12l3.4 3.4L5 22.1c-.5.3-1 .3-1.4.1z"/><path fill="#ea4335" d="M3.6 1.8c.4-.2.9-.2 1.4.1l11.8 6.7-3.4 3.4z"/></svg>
+          <span><small>Get it on</small><b>Google Play</b></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="mc-contact">
+    <div class="mc-wrap">
+      <p class="mc-eyebrow">We&rsquo;d love to hear from you</p>
+      <h2 class="mc-h2">Get <span class="gold">In Touch</span></h2>
+      <p class="mc-lead">Questions about your numbers, our gym or online coaching? Reach out, or book a free call and we&rsquo;ll walk you through your options.</p>
+      <div class="mc-contact-btns">
+        <a class="mc-pill-outline" href="mailto:define139@gmail.com">&#9993;&nbsp; define139@gmail.com</a>
+        <a class="mc-pill" href="https://api.leadconnectorhq.com/widget/bookings/metabolic-mapping-info-call" target="_blank" rel="noopener">Book a Call &#8599;</a>
+      </div>
+      <div class="mc-contact-meta">
+        <div class="mc-meta"><h5>Visit</h5><p>495 Blue Prince Rd, Suite 110<br/>Bluefield, WV 24701</p></div>
+        <div class="mc-meta"><h5>Call</h5><p><a href="tel:+13043207869">(304) 320-7869</a></p></div>
+        <div class="mc-meta"><h5>Follow</h5><p><a href="https://www.instagram.com/greta_onlinehealthcoach/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/Define139WomensStrengthStudio" target="_blank" rel="noopener">Facebook</a> &middot; <a href="https://www.youtube.com/channel/UCWltGqhe58sFhPBHJYKbckg" target="_blank" rel="noopener">YouTube</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mc-footer">&copy; 2026 <strong>Define139 Training &amp; Fitness</strong> &nbsp;|&nbsp; All Rights Reserved</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.querySelector('.d139-mc');
+  if (!root) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var units = 'us', goal = 'lose';
+
+  root.querySelectorAll('.mc-toggle button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      root.querySelectorAll('.mc-toggle button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      units = b.getAttribute('data-units');
+      var us = units === 'us';
+      $('mcHeightUS').style.display = us ? '' : 'none';
+      $('mcHeightM').style.display = us ? 'none' : '';
+      $('mcWUnit').textContent = us ? 'lb' : 'kg';
+      $('mcWeight').placeholder = us ? '160' : '72';
+    });
+  });
+
+  root.querySelectorAll('.mc-goal').forEach(function (b) {
+    b.addEventListener('click', function () {
+      root.querySelectorAll('.mc-goal').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      goal = b.getAttribute('data-goal');
+      if (!$('mcResults').classList.contains('mc-empty')) calc();
+    });
+  });
+  $('mcActivity').addEventListener('change', function () {
+    if (!$('mcResults').classList.contains('mc-empty')) calc();
+  });
+
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? null : v; }
+
+  function calc() {
+    var err = $('mcErr'); err.textContent = '';
+    var age = num('mcAge'), w = num('mcWeight'), cm;
+    if (units === 'us') {
+      var ft = num('mcFt'), inch = num('mcIn') || 0;
+      cm = ft === null ? null : (ft * 12 + inch) * 2.54;
+    } else { cm = num('mcCm'); }
+    var kg = w === null ? null : (units === 'us' ? w * 0.45359237 : w);
+
+    if (age === null || age < 18 || age > 90) { err.textContent = 'Please enter an age between 18 and 90.'; return; }
+    if (kg === null || kg < 35 || kg > 250) { err.textContent = 'Please enter your current weight.'; return; }
+    if (cm === null || cm < 120 || cm > 215) { err.textContent = 'Please enter your height.'; return; }
+
+    // Mifflin-St Jeor (women)
+    var bmr = 10 * kg + 6.25 * cm - 5 * age - 161;
+    var tdee = bmr * parseFloat($('mcActivity').value);
+    var adj = goal === 'lose' ? 0.85 : goal === 'build' ? 1.08 : 1;
+    var cal = Math.max(1200, Math.round(tdee * adj / 10) * 10);
+
+    var lb = kg / 0.45359237;
+    // Protein: about 0.8 g per lb (1.0 when building), capped for larger bodies
+    var pPerLb = goal === 'build' ? 1.0 : 0.8;
+    var protein = Math.round(Math.min(lb * pPerLb, 190));
+    var fat = Math.round(cal * 0.30 / 9);
+    var carbs = Math.max(50, Math.round((cal - protein * 4 - fat * 9) / 4));
+
+    var pc = protein * 4, cc = carbs * 4, fc = fat * 9, tot = pc + cc + fc;
+    var pct = function (x) { return Math.round(x / tot * 100); };
+
+    $('mcResults').classList.remove('mc-empty');
+    $('rCal').textContent = cal.toLocaleString();
+    $('rNote').textContent = goal === 'lose'
+      ? 'A gentle deficit (about 15% under maintenance of ' + Math.round(tdee).toLocaleString() + '), so you can lose fat while keeping your strength.'
+      : goal === 'build'
+      ? 'A small surplus over maintenance (' + Math.round(tdee).toLocaleString() + ') to support muscle gain.'
+      : 'Your estimated maintenance calories for your activity level.';
+    $('rP').textContent = protein; $('rC').textContent = carbs; $('rF').textContent = fat;
+    $('sP').textContent = pct(pc) + '% of calories · builds and protects muscle';
+    $('sC').textContent = pct(cc) + '% of calories · fuels your training';
+    $('sF').textContent = pct(fc) + '% of calories · supports hormones and energy';
+    $('bP').style.width = pct(pc) + '%'; $('bC').style.width = pct(cc) + '%'; $('bF').style.width = pct(fc) + '%';
+    $('mP').textContent = Math.round(protein / 3) + 'g';
+    $('mC').textContent = Math.round(carbs / 3) + 'g';
+    $('mF').textContent = Math.round(fat / 3) + 'g';
+
+    if (window.innerWidth < 980) $('mcResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('mcForm').addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+
+  // In-page links: scroll inside the GHL page without changing the URL
+  root.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+})();
+</script>
