@@ -144,7 +144,7 @@ SEO titles and descriptions are copied from the live Webflow pages.
 ### `/metabolic-mapping-online-programs`
 
 - **SEO title:** Define139 | Online Nutrition & Fitness Coaching
-- **SEO description:** Group or personal online nutrition and fitness coaching for women. Restore your metabolism and rebuild your strength with faith-based, science-backed coaching—no fads or extremes.
+- **SEO description:** Group or personal online nutrition and fitness coaching for women. Faith-based, science-backed coaching to restore your metabolism and rebuild strength. (set and published in GHL Dec 22, 2026)
 
 ```html
 <div id="d139-root" data-page="metabolic-mapping-online-programs"></div>
@@ -262,7 +262,7 @@ These replace the Webflow titles and descriptions listed above (several Nov 10 p
 |---|---|---|
 | `/` | Define139 | Strength Studio & Online Fat Loss Programs | A women's strength studio in Bluefield, WV and online fat loss coaching to restore your metabolism, rooted in science, strength, and Scripture. |
 | `/womens-strength-studio` | Define139 | Women's Strength Studio in Bluefield, WV | Strength training, group and private coaching, and 24/7 access at Define139 Women's Strength Studio in Bluefield, WV. Memberships from $19/week. |
-| `/metabolic-mapping-online-programs` | Define139 | Metabolic Mapping Online Programs | Faith-based, science-backed online coaching that helps women 35-65 restore their metabolism, rebuild strength, and achieve sustainable fat loss. |
+| `/online-nutrition-fitness-coaching` | Define139 | Online Nutrition & Fitness Coaching | Group or personal online nutrition and fitness coaching for women. Faith-based, science-backed coaching to restore your metabolism and rebuild strength. |
 | `/privacy-policy` | Privacy Policy | Define139 Training & Fitness | How Define139 Training & Fitness collects, uses, and protects your personal information, including text message (SMS) communications. |
 | `/terms-of-service` | Terms of Service | Define139 Training & Fitness | The terms for using define139.com and Define139 Training & Fitness services, including SMS messaging, payments, and program participation. |
 | `/glp-1-strength-sculpt` | GLP-1 Strength & Sculpt | Define139 Training & Fitness | A 6-month small-group strength program for people on a GLP-1 in Bluefield, WV. Two coached sessions a week, six people max. |
